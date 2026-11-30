@@ -61,19 +61,19 @@ The number of experimental parameters keeps growing: model architecture, dataset
 
 Gradient aggregation rules that take one gradient per worker and produce a single aggregated gradient robust to up to $f$ Byzantine outliers among $n$ workers:
 
-| Rule | Robustness | Notes |
-| --- | --- | --- |
-| **Average** | none | Arithmetic mean baseline |
-| **Median** | $f≤(n−1)/2$ | Coordinate-wise median |
-| **Trimmed Mean** | $f≤(n−1)/2$ | Removes the $f$ smallest/largest values per coordinate ( $β=f/n$ ) |
-| **Krum** | $f≤(n−3)/2$ | Selects the gradient closest to its neighbors in $L2​$ (Blanchard et al., 2017) |
-| **Multi Krum** | $f≤(n−3)/2$ | Averages the $m$ smallest Krum scores, $m=n−2f−3$ by default, single-pass |
-| **Bulyan** | $f≤(n−3)/4$ | Krum + trimmed mean two-stage procedure (El Mhamdi et al., 2018); selects $θ=n−2f−2$ vectors (documented variant, paper uses $n−2f$ ) |
-| **Brute** | exact | Combinatorial subset search with minimum diameter |
-| **GeometricMedian** | $f≤(n−1)/2$ | Geometric median via smoothed Weiszfeld iterations ( $ν=0.1$ ) |
-| **Medoid** | none | Vector submitted minimizing total distance to others; non-resilient baseline |
-| **Aksel** | $f≤(n−1)/2$ | Median-pivot aggregator averaging the $n−f$ closest gradients, $O(nd)$ complexity (documented variant of the median-threshold paper) |
-| **Nearest Neighbor Average** | caller policy | Averages the $k$ closest gradients to a pivot ( $k=n−2f$ in MoNNA, Farhadkhani et al., 2023) |
+| Rule                         | Robustness    | Notes                                                                                                                                 |
+| ---------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Average**                  | none          | Arithmetic mean baseline                                                                                                              |
+| **Median**                   | $f≤(n−1)/2$   | Coordinate-wise median                                                                                                                |
+| **Trimmed Mean**             | $f≤(n−1)/2$   | Removes the $f$ smallest/largest values per coordinate ( $β=f/n$ )                                                                    |
+| **Krum**                     | $f≤(n−3)/2$   | Selects the gradient closest to its neighbors in $L2​$ (Blanchard et al., 2017)                                                       |
+| **Multi Krum**               | $f≤(n−3)/2$   | Averages the $m$ smallest Krum scores, $m=n−2f−3$ by default, single-pass                                                             |
+| **Bulyan**                   | $f≤(n−3)/4$   | Krum + trimmed mean two-stage procedure (El Mhamdi et al., 2018); selects $θ=n−2f−2$ vectors (documented variant, paper uses $n−2f$ ) |
+| **Brute**                    | exact         | Combinatorial subset search with minimum diameter                                                                                     |
+| **GeometricMedian**          | $f≤(n−1)/2$   | Geometric median via smoothed Weiszfeld iterations ( $ν=0.1$ )                                                                        |
+| **Medoid**                   | none          | Vector submitted minimizing total distance to others; non-resilient baseline                                                          |
+| **Aksel**                    | $f≤(n−1)/2$   | Median-pivot aggregator averaging the $n−f$ closest gradients, $O(nd)$ complexity (documented variant of the median-threshold paper)  |
+| **Nearest Neighbor Average** | caller policy | Averages the $k$ closest gradients to a pivot ( $k=n−2f$ in MoNNA, Farhadkhani et al., 2023)                                          |
 
 Each rule is a **stateless classmethod** with no instance state and no hidden parameters. Import per module, pass classes (not instances) to simulations. All aggregators take a `(n, d)` tensor and return a `(d,)` vector:
 
@@ -96,13 +96,13 @@ result = NearestNeighborAverage.aggregate(gradients, pivot=gradients[0], num_clo
 
 Byzantine attack strategies that generate adversarial gradients from the honest workers' gradients (defaults from the report):
 
-| Attack | Description |
-| --- | --- |
-| **SignFlip** | Sends the negation of the honest mean, $gbyz​=−ghonest​$ (scale = 1) |
-| **ALIE** | Oracle variant: honest mean $±zσ$ coordinate-wise, $z=zmax​$, negative direction |
-| **Gaussian** | Isotropic Gaussian noise, independent of honest gradients ( $μ=0$, $σ=200$ ) |
-| **Full Gradient Negation** | $−κgfull​$ assuming full-dataset gradient knowledge, $κ=100$ (El Mhamdi et al., 2018) |
-| **Small Perturbation** | $B(γ)$ = honest mean $+γE$ on the max-variance coordinate, largest $γ$ still selected by the target aggregator ( $γmax​=106$, $ℓ2​$ ). The only attack finely exploiting Krum's selection boundary, kept so the evaluation stays honest (El Mhamdi et al., 2018) |
+| Attack                     | Description                                                                                                                                                                                                                                                      |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **SignFlip**               | Sends the negation of the honest mean, $gbyz​=−ghonest​$ (scale = 1)                                                                                                                                                                                             |
+| **ALIE**                   | Oracle variant: honest mean $±zσ$ coordinate-wise, $z=zmax​$, negative direction                                                                                                                                                                                 |
+| **Gaussian**               | Isotropic Gaussian noise, independent of honest gradients ( $μ=0$, $σ=200$ )                                                                                                                                                                                     |
+| **Full Gradient Negation** | $−κgfull​$ assuming full-dataset gradient knowledge, $κ=100$ (El Mhamdi et al., 2018)                                                                                                                                                                            |
+| **Small Perturbation**     | $B(γ)$ = honest mean $+γE$ on the max-variance coordinate, largest $γ$ still selected by the target aggregator ( $γmax​=106$, $ℓ2​$ ). The only attack finely exploiting Krum's selection boundary, kept so the evaluation stays honest (El Mhamdi et al., 2018) |
 
 All attacks follow the same pattern: honest gradients + `f`, returning an `(f, d)` tensor. Class names carry the `Attack` suffix:
 
@@ -154,14 +154,14 @@ grads[:] = 0
 
 ### Ready-to-use architectures (6)
 
-| Model | Architecture | Origin |
-| --- | --- | --- |
-| **Krum2017MLPMnist** | MLP 784 -> 100 -> 10 (ReLU) | Blanchard et al., 2017 |
-| **Krum2017MLPSpambase** | MLP 57 -> 20 -> 20 -> 2 (ReLU, hidden sizes from lab reference impls) | Blanchard et al., 2017 |
-| **Krum2017CNN** | 2 conv (16, 64 filters) + 3 dense (384, 192, 10), ReLU + max-pool | El Mhamdi et al., 2018 |
-| **Monna2023SmallMnist** | MLP 784 -> 128 -> 10, lightweight CPU variant, off-paper | - |
-| **Monna2023CNNMnist** | C(20)-R-M-C(20)-R-M-L(500)-R-L(10), 5x5 kernels, raw logits | Farhadkhani et al., 2023 |
-| **Monna2023CNNCifar10** | 4 conv + batchnorm + 2 max-pool + dropout 0.25 + 2 dense (128, 10) | Farhadkhani et al., 2023 |
+| Model                   | Architecture                                                          | Origin                   |
+| ----------------------- | --------------------------------------------------------------------- | ------------------------ |
+| **Krum2017MLPMnist**    | MLP 784 -> 100 -> 10 (ReLU)                                           | Blanchard et al., 2017   |
+| **Krum2017MLPSpambase** | MLP 57 -> 20 -> 20 -> 2 (ReLU, hidden sizes from lab reference impls) | Blanchard et al., 2017   |
+| **Krum2017CNN**         | 2 conv (16, 64 filters) + 3 dense (384, 192, 10), ReLU + max-pool     | El Mhamdi et al., 2018   |
+| **Monna2023SmallMnist** | MLP 784 -> 128 -> 10, lightweight CPU variant, off-paper              | -                        |
+| **Monna2023CNNMnist**   | C(20)-R-M-C(20)-R-M-L(500)-R-L(10), 5x5 kernels, raw logits           | Farhadkhani et al., 2023 |
+| **Monna2023CNNCifar10** | 4 conv + batchnorm + 2 max-pool + dropout 0.25 + 2 dense (128, 10)    | Farhadkhani et al., 2023 |
 
 All models take no constructor arguments. Import by family:
 
@@ -284,12 +284,12 @@ Clean: both converge to \~0.87. Under attack, Average never leaves chance level 
 
 Before building on published rules, I reproduced them from scratch in bare-metal PyTorch (see the [reproduction project](/projects/byzantine-robust-aggregation-reproduction)): MNIST on a 2x256 MLP, $n=8$ workers with $f=2$ Byzantine running the **ALIE** attack, 20 epochs, single seed 42.
 
-| Aggregator | Test accuracy | Note |
-| --- | --- | --- |
-| **Average** (non-robust baseline) | \~10% | Random-equivalent, ALIE fully diverges |
-| **Multi-Krum** | \~92% | Converges, slightly below clean |
-| **SignGuard** | \~94% | Sign filtering beats distance filtering in high dimension |
-| **MoNNA** | \~95% | Polyak momentum stabilizes training |
+| Aggregator                        | Test accuracy | Note                                                      |
+| --------------------------------- | ------------- | --------------------------------------------------------- |
+| **Average** (non-robust baseline) | \~10%         | Random-equivalent, ALIE fully diverges                    |
+| **Multi-Krum**                    | \~92%         | Converges, slightly below clean                           |
+| **SignGuard**                     | \~94%         | Sign filtering beats distance filtering in high dimension |
+| **MoNNA**                         | \~95%         | Polyak momentum stabilizes training                       |
 
 Sequential CPU timings for 8 workers stay negligible at this scale (12–18s), but the exercise surfaced three lessons that shaped the library: `flatten → aggregate → relink` breaks autograd and desynchronizes optimizer buffers, clipping order matters (norm vs sign), and sequential simulation hides true distributed costs (bandwidth, stragglers, async arrival). Figures are indicative single-seed runs.
 
