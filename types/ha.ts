@@ -4,7 +4,6 @@ export interface HAStatus {
   totalLights?: number
   totalAutomations?: number
   totalScenes?: number
-  totalDomains?: number
   totalEntities?: number
   immichPhotos?: number
   immichVideos?: number
@@ -14,6 +13,7 @@ export interface HAStatus {
   dnsRequests?: number
   dnsBlocked?: number
   adguardRules?: number
+  validCertificates?: number
   dockhandContainers?: number
   nodeUptimeSeconds?: number
   backupsRecent?: number

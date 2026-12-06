@@ -92,10 +92,10 @@ const statCardConfigs: StatCardConfig[] = [
     value: (s) => s.totalScenes?.toString() ?? null
   },
   {
-    label: 'Domains',
-    icon: 'i-ph-devices-duotone',
+    label: 'Certificates',
+    icon: 'i-ph-certificate-duotone',
     color: 'text-teal-500',
-    value: (s) => s.totalDomains?.toString() ?? null
+    value: (s) => s.validCertificates?.toString() ?? null
   },
   {
     label: 'Entities',

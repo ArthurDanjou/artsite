@@ -66,6 +66,7 @@ export default defineCachedEventHandler(
     let dockhandContainers: number | null = null
     let nodeUptimeSeconds: number | null = null
     let backupsRecent: number | null = null
+    let validCertificates: number | null = null
     try {
       const states = await $fetch<HaState[]>(`${base}/api/states`, { headers, timeout: 5000 })
       domains = {}
@@ -73,6 +74,7 @@ export default defineCachedEventHandler(
       activeMediaPlayers = 0
       dockhandContainers = 0
       backupsRecent = 0
+      validCertificates = 0
       const dockhandContainerIds = new Set([
         'sensor.docker_conteneurs',
         'sensor.gitea_conteneurs',
@@ -99,6 +101,10 @@ export default defineCachedEventHandler(
           s.state === 'on'
         ) {
           backupsRecent++
+        }
+        if (domain === 'sensor' && s.entity_id.endsWith('_expiration_du_certificat')) {
+          const days = Number.parseFloat(s.state)
+          if (Number.isFinite(days) && days > 0) validCertificates++
         }
       }
     } catch {
@@ -175,7 +181,7 @@ export default defineCachedEventHandler(
         totalLights.status === 'fulfilled' && totalLights.value
           ? Number.parseInt(totalLights.value.state, 10) || null
           : (domains?.light ?? null),
-      totalDomains: domains ? Object.keys(domains).length : null,
+      validCertificates,
       totalAutomations: domains?.automation ?? null,
       totalScenes: domains?.scene ?? null,
       totalEntities: domains ? Object.values(domains).reduce((a, b) => a + b, 0) : null,
