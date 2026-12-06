@@ -70,7 +70,7 @@ async function call(method: 'GET' | 'POST', payload?: Record<string, unknown>) {
 function submit() {
   const component = challenge.value?.component
   if (!component) return
-  return call('POST', { component, ...fields })
+  return call('POST', { component, ...fields.value })
 }
 
 onMounted(() => call('GET'))
