@@ -14,6 +14,9 @@ export interface HAStatus {
   dnsRequests?: number
   dnsBlocked?: number
   adguardRules?: number
+  dockhandContainers?: number
+  nodeUptimeSeconds?: number
+  backupsRecent?: number
   sunrise?: string
   sunset?: string
   totalMediaPlayers?: number

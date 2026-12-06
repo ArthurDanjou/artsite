@@ -36,6 +36,17 @@ const formatSunTime = (value?: string | null) => {
   }).format(date)
 }
 
+const formatUptime = (seconds?: number | null) => {
+  if (seconds == null || !Number.isFinite(seconds)) return null
+  const totalMinutes = Math.floor(seconds / 60)
+  const days = Math.floor(totalMinutes / 1440)
+  const hours = Math.floor((totalMinutes % 1440) / 60)
+  const minutes = totalMinutes % 60
+  if (days) return `${days}j ${hours}h`
+  if (hours) return `${hours}h ${String(minutes).padStart(2, '0')}`
+  return `${minutes}m`
+}
+
 interface StatCardConfig {
   label: string
   icon: string
@@ -141,6 +152,24 @@ const statCardConfigs: StatCardConfig[] = [
     value: (s) => s.adguardRules?.toLocaleString('en-US') ?? null
   },
   {
+    label: 'Docker',
+    icon: 'i-ph-cube-duotone',
+    color: 'text-teal-600',
+    value: (s) => s.dockhandContainers?.toString() ?? null
+  },
+  {
+    label: 'Uptime',
+    icon: 'i-ph-clock-counter-clockwise-duotone',
+    color: 'text-yellow-600',
+    value: (s) => formatUptime(s.nodeUptimeSeconds)
+  },
+  {
+    label: 'Backups',
+    icon: 'i-ph-archive-duotone',
+    color: 'text-emerald-700',
+    value: (s) => s.backupsRecent?.toString() ?? null
+  },
+  {
     label: 'Sunrise',
     icon: 'i-ph-sun-horizon-duotone',
     color: 'text-amber-400',
@@ -185,6 +214,7 @@ const statsCards = computed<StatsCard[]>(() => {
 
 const ringColorMap: Record<string, string> = {
   'text-yellow-500': 'hover:ring-yellow-500/50',
+  'text-yellow-600': 'hover:ring-yellow-600/50',
   'text-indigo-400': 'hover:ring-indigo-400/50',
   'text-indigo-300': 'hover:ring-indigo-300/50',
   'text-indigo-500': 'hover:ring-indigo-500/50',
@@ -197,10 +227,12 @@ const ringColorMap: Record<string, string> = {
   'text-sky-400': 'hover:ring-sky-400/50',
   'text-slate-400': 'hover:ring-slate-400/50',
   'text-teal-500': 'hover:ring-teal-500/50',
+  'text-teal-600': 'hover:ring-teal-600/50',
   'text-amber-400': 'hover:ring-amber-400/50',
   'text-amber-500': 'hover:ring-amber-500/50',
   'text-pink-500': 'hover:ring-pink-500/50',
   'text-emerald-500': 'hover:ring-emerald-500/50',
+  'text-emerald-700': 'hover:ring-emerald-700/50',
   'text-lime-500': 'hover:ring-lime-500/50',
   'text-orange-400': 'hover:ring-orange-400/50',
   'text-orange-500': 'hover:ring-orange-500/50',

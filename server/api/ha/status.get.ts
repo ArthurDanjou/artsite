@@ -63,17 +63,42 @@ export default defineCachedEventHandler(
     let domains: Record<string, number> | null = null
     let totalMediaPlayers: number | null = null
     let activeMediaPlayers: number | null = null
+    let dockhandContainers: number | null = null
+    let nodeUptimeSeconds: number | null = null
+    let backupsRecent: number | null = null
     try {
       const states = await $fetch<HaState[]>(`${base}/api/states`, { headers, timeout: 5000 })
       domains = {}
       totalMediaPlayers = 0
       activeMediaPlayers = 0
+      dockhandContainers = 0
+      backupsRecent = 0
+      const dockhandContainerIds = new Set([
+        'sensor.docker_conteneurs',
+        'sensor.gitea_conteneurs',
+        'sensor.immich_conteneurs',
+        'sensor.media_conteneurs',
+        'sensor.storage_conteneurs'
+      ])
       for (const s of states) {
         const domain = s.entity_id.split('.')[0] ?? ''
         domains[domain] = (domains[domain] || 0) + 1
         if (domain === 'media_player') {
           totalMediaPlayers++
           if (s.state === 'playing') activeMediaPlayers++
+        }
+        if (dockhandContainerIds.has(s.entity_id)) {
+          dockhandContainers += Number.parseInt(s.state, 10) || 0
+        }
+        if (s.entity_id === 'sensor.homelab_beelink00_uptime') {
+          nodeUptimeSeconds = Number.parseFloat(s.state) || null
+        }
+        if (
+          domain === 'binary_sensor' &&
+          s.entity_id.endsWith('_backups_backup_recent') &&
+          s.state === 'on'
+        ) {
+          backupsRecent++
         }
       }
     } catch {
@@ -162,6 +187,9 @@ export default defineCachedEventHandler(
       dnsRequests: dnsTotal,
       dnsBlocked: dnsBlockedCount,
       adguardRules: rules,
+      dockhandContainers,
+      nodeUptimeSeconds,
+      backupsRecent,
       sunrise,
       sunset,
       totalMediaPlayers,
