@@ -66,9 +66,17 @@ NUXT_WAKATIME_*        # WakaTime API keys (optional)
 NUXT_AI_READY_RUNTIME_SYNC_SECRET=  # Stable secret for /__ai-ready/* admin endpoints (required when cron/runtimeSync is enabled)
 NUXT_INDEX_NOW_KEY=    # 32-char hex key for IndexNow submissions (optional)
 NUXT_INDEX_NOW_SITE_URL=https://arthurdanjou.fr
+NUXT_AUTHENTIK_URL=https://auth.arthurdanjou.fr          # custom login page
+NUXT_AUTHENTIK_FLOW_SLUG=default-authentication-flow
 ```
 
 Only `NUXT_HA_URL` plus `NUXT_HA_TOKEN` are needed for the live status widget. The site works without any env vars.
+
+### Custom Authentik login (prototype)
+
+`/auth/login` renders an Authentik flow with Nuxt UI. The browser calls the same-origin Worker route `/api/auth/flow`, which proxies `GET/POST /api/v3/flows/executor/<slug>/` and keeps Authentik's cookies and CSRF header in an HttpOnly cookie. The `query` parameter is forwarded unchanged so external OIDC applications keep their authorization parameters.
+
+Two limits of this prototype: only the identification, password, TOTP validation and TOTP enrollment stages are rendered (other stages fall back to Authentik's own executor), and the session lives on this origin. For an OIDC flow started by another app the final redirect still reaches that app with its code, but a first-party login here does not create an `auth.arthurdanjou.fr` browser session, so other apps would still ask Authentik to sign in.
 
 ## Project Structure
 
