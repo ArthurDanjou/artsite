@@ -94,7 +94,7 @@ const statCardConfigs: StatCardConfig[] = [
   },
   {
     label: 'Nodes',
-    icon: 'i-ph-server-duotone',
+    icon: 'i-ph-tree-structure-duotone',
     color: 'text-orange-400',
     value: (s) => s.proxmoxNodes?.toString() ?? null
   },
