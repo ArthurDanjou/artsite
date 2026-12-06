@@ -4,14 +4,21 @@ export interface HAStatus {
   totalLights?: number
   totalAutomations?: number
   totalScenes?: number
-  totalDomains?: number
   totalEntities?: number
   immichPhotos?: number
   immichVideos?: number
   lxcContainers?: number
   virtualMachines?: number
+  proxmoxNodes?: number
   dnsRequests?: number
   dnsBlocked?: number
+  adguardRules?: number
+  validCertificates?: number
+  dockhandContainers?: number
+  nodeUptimeSeconds?: number
+  backupsRecent?: number
+  sunrise?: string
+  sunset?: string
   totalMediaPlayers?: number
   activeMediaPlayers?: number
 }

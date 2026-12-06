@@ -22,8 +22,11 @@ export default defineCachedEventHandler(
       immichVideos,
       lxcContainers,
       virtualMachines,
+      proxmoxNodes,
       dnsRequests,
-      dnsBlocked
+      dnsBlocked,
+      adguardRules,
+      sun
     ] = await Promise.allSettled([
       $fetch<HaState>(`${base}/api/states/sensor.total_lumieres`, { headers }).catch(() => null),
       $fetch<HaState>(`${base}/api/states/weather.palaiseau`, { headers }).catch(() => null),
@@ -36,34 +39,72 @@ export default defineCachedEventHandler(
       $fetch<HaState>(`${base}/api/states/sensor.immich_nombre_de_videos`, { headers }).catch(
         () => null
       ),
-      $fetch<HaState>(`${base}/api/states/sensor.node_beelink00_containers_running`, {
-        headers
-      }).catch(() => null),
-      $fetch<HaState>(`${base}/api/states/sensor.node_beelink00_virtual_machines_running`, {
-        headers
-      }).catch(() => null),
+      $fetch<HaState>(`${base}/api/states/sensor.proxmox_lxc_actifs`, { headers }).catch(
+        () => null
+      ),
+      $fetch<HaState>(`${base}/api/states/sensor.proxmox_vm_actives`, { headers }).catch(
+        () => null
+      ),
+      $fetch<HaState>(`${base}/api/states/sensor.proxmox_nodes_en_ligne`, { headers }).catch(
+        () => null
+      ),
       $fetch<HaState>(`${base}/api/states/sensor.adguard_home_requetes_dns`, { headers }).catch(
         () => null
       ),
       $fetch<HaState>(`${base}/api/states/sensor.adguard_home_requetes_dns_bloquees`, {
         headers
-      }).catch(() => null)
+      }).catch(() => null),
+      $fetch<HaState>(`${base}/api/states/sensor.adguard_home_nombre_de_regles`, { headers }).catch(
+        () => null
+      ),
+      $fetch<HaState>(`${base}/api/states/sun.sun`, { headers }).catch(() => null)
     ])
 
     let domains: Record<string, number> | null = null
     let totalMediaPlayers: number | null = null
     let activeMediaPlayers: number | null = null
+    let dockhandContainers: number | null = null
+    let nodeUptimeSeconds: number | null = null
+    let backupsRecent: number | null = null
+    let validCertificates: number | null = null
     try {
       const states = await $fetch<HaState[]>(`${base}/api/states`, { headers, timeout: 5000 })
       domains = {}
       totalMediaPlayers = 0
       activeMediaPlayers = 0
+      dockhandContainers = 0
+      backupsRecent = 0
+      validCertificates = 0
+      const dockhandContainerIds = new Set([
+        'sensor.docker_conteneurs',
+        'sensor.gitea_conteneurs',
+        'sensor.immich_conteneurs',
+        'sensor.media_conteneurs',
+        'sensor.storage_conteneurs'
+      ])
       for (const s of states) {
         const domain = s.entity_id.split('.')[0] ?? ''
         domains[domain] = (domains[domain] || 0) + 1
         if (domain === 'media_player') {
           totalMediaPlayers++
           if (s.state === 'playing') activeMediaPlayers++
+        }
+        if (dockhandContainerIds.has(s.entity_id)) {
+          dockhandContainers += Number.parseInt(s.state, 10) || 0
+        }
+        if (s.entity_id === 'sensor.homelab_beelink00_uptime') {
+          nodeUptimeSeconds = Number.parseFloat(s.state) || null
+        }
+        if (
+          domain === 'binary_sensor' &&
+          s.entity_id.endsWith('_backups_backup_recent') &&
+          s.state === 'on'
+        ) {
+          backupsRecent++
+        }
+        if (domain === 'sensor' && s.entity_id.endsWith('_expiration_du_certificat')) {
+          const days = Number.parseFloat(s.state)
+          if (Number.isFinite(days) && days > 0) validCertificates++
         }
       }
     } catch {
@@ -106,6 +147,11 @@ export default defineCachedEventHandler(
         ? Number.parseInt(virtualMachines.value.state, 10) || null
         : null
 
+    const nodes =
+      proxmoxNodes.status === 'fulfilled' && proxmoxNodes.value
+        ? Number.parseInt(proxmoxNodes.value.state, 10) || null
+        : null
+
     const dnsTotal =
       dnsRequests.status === 'fulfilled' && dnsRequests.value
         ? Number.parseInt(dnsRequests.value.state, 10) || null
@@ -116,6 +162,17 @@ export default defineCachedEventHandler(
         ? Number.parseInt(dnsBlocked.value.state, 10) || null
         : null
 
+    const rules =
+      adguardRules.status === 'fulfilled' && adguardRules.value
+        ? Number.parseInt(adguardRules.value.state, 10) || null
+        : null
+
+    const sunAttributes = sun.status === 'fulfilled' && sun.value ? sun.value.attributes : undefined
+    const sunrise =
+      typeof sunAttributes?.next_rising === 'string' ? sunAttributes.next_rising : null
+    const sunset =
+      typeof sunAttributes?.next_setting === 'string' ? sunAttributes.next_setting : null
+
     return {
       updatedAt: new Date().toISOString(),
       weather: weatherData,
@@ -124,7 +181,7 @@ export default defineCachedEventHandler(
         totalLights.status === 'fulfilled' && totalLights.value
           ? Number.parseInt(totalLights.value.state, 10) || null
           : (domains?.light ?? null),
-      totalDomains: domains ? Object.keys(domains).length : null,
+      validCertificates,
       totalAutomations: domains?.automation ?? null,
       totalScenes: domains?.scene ?? null,
       totalEntities: domains ? Object.values(domains).reduce((a, b) => a + b, 0) : null,
@@ -132,8 +189,15 @@ export default defineCachedEventHandler(
       immichVideos: videos,
       lxcContainers: lxc,
       virtualMachines: vm,
+      proxmoxNodes: nodes,
       dnsRequests: dnsTotal,
       dnsBlocked: dnsBlockedCount,
+      adguardRules: rules,
+      dockhandContainers,
+      nodeUptimeSeconds,
+      backupsRecent,
+      sunrise,
+      sunset,
       totalMediaPlayers,
       activeMediaPlayers
     }
