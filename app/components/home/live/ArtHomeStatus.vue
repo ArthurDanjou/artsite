@@ -56,6 +56,18 @@ interface StatCardConfig {
 
 const statCardConfigs: StatCardConfig[] = [
   {
+    label: 'Sunrise',
+    icon: 'i-ph-sun-horizon-duotone',
+    color: 'text-amber-400',
+    value: (s) => formatSunTime(s.sunrise)
+  },
+  {
+    label: 'Sunset',
+    icon: 'i-ph-cloud-moon-duotone',
+    color: 'text-indigo-300',
+    value: (s) => formatSunTime(s.sunset)
+  },
+  {
     label: 'Status',
     icon: 'i-ph-palms-duotone',
     color: 'text-amber-500',
@@ -110,6 +122,24 @@ const statCardConfigs: StatCardConfig[] = [
     value: (s) => s.proxmoxNodes?.toString() ?? null
   },
   {
+    label: 'Docker',
+    icon: 'i-ph-cube-duotone',
+    color: 'text-teal-600',
+    value: (s) => s.dockhandContainers?.toString() ?? null
+  },
+  {
+    label: 'Uptime',
+    icon: 'i-ph-clock-counter-clockwise-duotone',
+    color: 'text-yellow-600',
+    value: (s) => formatUptime(s.nodeUptimeSeconds)
+  },
+  {
+    label: 'Backups',
+    icon: 'i-ph-archive-duotone',
+    color: 'text-emerald-700',
+    value: (s) => s.backupsRecent?.toString() ?? null
+  },
+  {
     label: 'Players',
     icon: 'i-ph-speaker-high-duotone',
     color: 'text-violet-500',
@@ -150,36 +180,6 @@ const statCardConfigs: StatCardConfig[] = [
     icon: 'i-ph-list-duotone',
     color: 'text-lime-500',
     value: (s) => s.adguardRules?.toLocaleString('en-US') ?? null
-  },
-  {
-    label: 'Docker',
-    icon: 'i-ph-cube-duotone',
-    color: 'text-teal-600',
-    value: (s) => s.dockhandContainers?.toString() ?? null
-  },
-  {
-    label: 'Uptime',
-    icon: 'i-ph-clock-counter-clockwise-duotone',
-    color: 'text-yellow-600',
-    value: (s) => formatUptime(s.nodeUptimeSeconds)
-  },
-  {
-    label: 'Backups',
-    icon: 'i-ph-archive-duotone',
-    color: 'text-emerald-700',
-    value: (s) => s.backupsRecent?.toString() ?? null
-  },
-  {
-    label: 'Sunrise',
-    icon: 'i-ph-sun-horizon-duotone',
-    color: 'text-amber-400',
-    value: (s) => formatSunTime(s.sunrise)
-  },
-  {
-    label: 'Sunset',
-    icon: 'i-ph-cloud-moon-duotone',
-    color: 'text-indigo-300',
-    value: (s) => formatSunTime(s.sunset)
   }
 ]
 
