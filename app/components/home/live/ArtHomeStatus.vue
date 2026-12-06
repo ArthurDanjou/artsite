@@ -25,6 +25,17 @@ const weatherIcons: Record<string, { icon: string; color: string }> = {
   windy: { icon: 'i-ph-wind-duotone', color: 'text-teal-500' }
 }
 
+const formatSunTime = (value?: string | null) => {
+  if (!value) return null
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return null
+  return new Intl.DateTimeFormat('fr-FR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Europe/Paris'
+  }).format(date)
+}
+
 interface StatCardConfig {
   label: string
   icon: string
@@ -82,6 +93,12 @@ const statCardConfigs: StatCardConfig[] = [
     value: (s) => s.virtualMachines?.toString() ?? null
   },
   {
+    label: 'Nodes',
+    icon: 'i-ph-server-duotone',
+    color: 'text-orange-400',
+    value: (s) => s.proxmoxNodes?.toString() ?? null
+  },
+  {
     label: 'Players',
     icon: 'i-ph-speaker-high-duotone',
     color: 'text-violet-500',
@@ -116,6 +133,24 @@ const statCardConfigs: StatCardConfig[] = [
     icon: 'i-ph-shield-warning-duotone',
     color: 'text-cyan-500',
     value: (s) => s.dnsBlocked?.toLocaleString('en-US') ?? null
+  },
+  {
+    label: 'AdGuard Rules',
+    icon: 'i-ph-list-duotone',
+    color: 'text-lime-500',
+    value: (s) => s.adguardRules?.toLocaleString('en-US') ?? null
+  },
+  {
+    label: 'Sunrise',
+    icon: 'i-ph-sun-horizon-duotone',
+    color: 'text-amber-400',
+    value: (s) => formatSunTime(s.sunrise)
+  },
+  {
+    label: 'Sunset',
+    icon: 'i-ph-cloud-moon-duotone',
+    color: 'text-indigo-300',
+    value: (s) => formatSunTime(s.sunset)
   }
 ]
 
@@ -151,6 +186,7 @@ const statsCards = computed<StatsCard[]>(() => {
 const ringColorMap: Record<string, string> = {
   'text-yellow-500': 'hover:ring-yellow-500/50',
   'text-indigo-400': 'hover:ring-indigo-400/50',
+  'text-indigo-300': 'hover:ring-indigo-300/50',
   'text-indigo-500': 'hover:ring-indigo-500/50',
   'text-gray-400': 'hover:ring-gray-400/50',
   'text-gray-500': 'hover:ring-gray-500/50',
@@ -161,9 +197,12 @@ const ringColorMap: Record<string, string> = {
   'text-sky-400': 'hover:ring-sky-400/50',
   'text-slate-400': 'hover:ring-slate-400/50',
   'text-teal-500': 'hover:ring-teal-500/50',
+  'text-amber-400': 'hover:ring-amber-400/50',
   'text-amber-500': 'hover:ring-amber-500/50',
   'text-pink-500': 'hover:ring-pink-500/50',
   'text-emerald-500': 'hover:ring-emerald-500/50',
+  'text-lime-500': 'hover:ring-lime-500/50',
+  'text-orange-400': 'hover:ring-orange-400/50',
   'text-orange-500': 'hover:ring-orange-500/50',
   'text-orange-600': 'hover:ring-orange-600/50',
   'text-violet-500': 'hover:ring-violet-500/50',

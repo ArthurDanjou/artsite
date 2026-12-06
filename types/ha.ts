@@ -10,8 +10,12 @@ export interface HAStatus {
   immichVideos?: number
   lxcContainers?: number
   virtualMachines?: number
+  proxmoxNodes?: number
   dnsRequests?: number
   dnsBlocked?: number
+  adguardRules?: number
+  sunrise?: string
+  sunset?: string
   totalMediaPlayers?: number
   activeMediaPlayers?: number
 }
