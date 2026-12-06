@@ -9,7 +9,7 @@ useSeoMeta({
 const route = useRoute()
 const config = useRuntimeConfig()
 
-const slug = config.authentik.flowSlug || 'default-authentication-flow'
+const slug = config.public.authentik.flowSlug || 'default-authentication-flow'
 const oauthQuery = computed(() => route.fullPath.split('?')[1] ?? '')
 const fallbackUrl = computed(() => {
   const query = oauthQuery.value ? `?${oauthQuery.value}` : ''

@@ -66,8 +66,8 @@ NUXT_WAKATIME_*        # WakaTime API keys (optional)
 NUXT_AI_READY_RUNTIME_SYNC_SECRET=  # Stable secret for /__ai-ready/* admin endpoints (required when cron/runtimeSync is enabled)
 NUXT_INDEX_NOW_KEY=    # 32-char hex key for IndexNow submissions (optional)
 NUXT_INDEX_NOW_SITE_URL=https://arthurdanjou.fr
-NUXT_AUTHENTIK_URL=https://auth.arthurdanjou.fr          # custom login page
-NUXT_AUTHENTIK_FLOW_SLUG=default-authentication-flow
+NUXT_PUBLIC_AUTHENTIK_URL=https://auth.arthurdanjou.fr   # custom login page
+NUXT_PUBLIC_AUTHENTIK_FLOW_SLUG=default-authentication-flow
 ```
 
 Only `NUXT_HA_URL` plus `NUXT_HA_TOKEN` are needed for the live status widget. The site works without any env vars.

@@ -31,11 +31,12 @@ function storeSetCookies(headers: Headers, cookies: CookieMap) {
  */
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
-  const base = (config.authentik.url || 'https://auth.arthurdanjou.fr').replace(/\/$/, '')
+  const authentik = config.public.authentik
+  const base = (authentik.url || 'https://auth.arthurdanjou.fr').replace(/\/$/, '')
   const queryParams = getQuery(event)
   const body = event.method === 'POST' ? await readBody(event) : {}
 
-  const slug = String(body.slug || queryParams.slug || config.authentik.flowSlug || 'default-authentication-flow')
+  const slug = String(body.slug || queryParams.slug || authentik.flowSlug || 'default-authentication-flow')
   const query = String(body.query || queryParams.query || '')
 
   const { component, ...fields } = body

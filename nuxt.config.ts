@@ -117,11 +117,13 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    // Custom Authentik login page: the Worker proxies the Flow Executor API
-    // so the browser only talks to this origin.
-    authentik: {
-      url: '',
-      flowSlug: ''
+    // Custom Authentik login page. Public so the page and the Worker route
+    // read the same values; the Worker still owns the flow proxy.
+    public: {
+      authentik: {
+        url: '',
+        flowSlug: ''
+      }
     },
     discord: {
       userId: '',
