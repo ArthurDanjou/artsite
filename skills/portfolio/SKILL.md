@@ -18,7 +18,7 @@ Personal research portfolio of Arthur Danjou, AI Research Intern at CMAP, Ecole 
 
 - `/` — profile, skills, news
 - `/research` — research interests at CMAP (ATLAS chair)
-- `/publications` — papers in preparation, talks with slides
+- `/publications` — papers and preprints, talks with slides
 - `/projects` — index, `/projects/:slug` — project detail
 - `/telemetry` — live homelab telemetry
 - `/uses` — hardware, software, self-hosted setup

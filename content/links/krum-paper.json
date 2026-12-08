@@ -1,0 +1,14 @@
+{
+  "slug": "krum-paper",
+  "url": "https://arxiv.org/abs/2612.08270",
+  "title": "Krum preprint",
+  "category": "Research",
+  "tags": ["research", "paper", "krum"],
+  "featured": false,
+  "listed": true,
+  "position": 20,
+  "archived": false,
+  "label": "Preprint",
+  "description": "The Krum library paper on arXiv.",
+  "icon": "i-ph-file-text-duotone"
+}
