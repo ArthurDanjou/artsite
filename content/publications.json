@@ -14,11 +14,6 @@
           "label": "Read the preprint",
           "url": "https://arxiv.org/abs/2612.02170",
           "icon": "i-ph-file-text-duotone"
-        },
-        {
-          "label": "Project page",
-          "url": "/research",
-          "icon": "i-ph-article-duotone"
         }
       ]
     },
