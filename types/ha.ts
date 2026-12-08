@@ -27,7 +27,6 @@ export interface StatsCard {
   value: string
   icon: string
   color: string
-  backgroundColor: string
 }
 
 export interface HAMediaPlayer {
