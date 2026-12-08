@@ -75,7 +75,7 @@ const hasArtwork = computed(() => !!nowPlaying.value?.artwork)
             class="w-20 h-20 rounded-lg object-cover shadow-sm bg-neutral-100 dark:bg-neutral-800"
             loading="lazy"
             @error="(e) => ((e.target as HTMLImageElement).style.display = 'none')"
-          >
+          />
           <div
             v-else
             class="w-20 h-20 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center"
