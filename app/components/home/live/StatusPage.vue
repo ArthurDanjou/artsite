@@ -86,7 +86,7 @@ const statusTheme = computed<StatusTheme>(() => {
   <ClientOnly>
     <NuxtLink v-if="data && !hasNoData" to="https://links.arthurdanjou.fr/status" target="_blank">
       <UCard
-        class="h-full flex flex-col overflow-hidden transition-all duration-200 hover:ring-2"
+        class="h-full flex flex-col overflow-hidden transition-all duration-200 hover:ring-1"
         :class="statusTheme.hoverRing"
       >
         <HomeLiveCardHeader

@@ -86,7 +86,7 @@ const barColorClass = computed(() =>
 
     <UCard
       v-else-if="activity"
-      class="transition-all duration-200 hover:ring-2"
+      class="transition-all duration-200 hover:ring-1"
       :class="[hoverRingClass]"
     >
       <HomeLiveCardHeader

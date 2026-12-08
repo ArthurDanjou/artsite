@@ -20,7 +20,6 @@ export interface HAStatus {
   sunrise?: string
   sunset?: string
   totalMediaPlayers?: number
-  activeMediaPlayers?: number
 }
 
 export interface StatsCard {

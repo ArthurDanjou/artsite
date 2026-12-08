@@ -47,14 +47,43 @@ const formatUptime = (seconds?: number | null) => {
   return `${minutes}m`
 }
 
-interface StatCardConfig {
+const iconBackground: Record<string, string> = {
+  'text-yellow-500': 'bg-yellow-100/50 dark:bg-yellow-900/50',
+  'text-yellow-600': 'bg-yellow-100/50 dark:bg-yellow-900/50',
+  'text-indigo-400': 'bg-indigo-100/50 dark:bg-indigo-900/50',
+  'text-indigo-300': 'bg-indigo-100/50 dark:bg-indigo-900/50',
+  'text-indigo-500': 'bg-indigo-100/50 dark:bg-indigo-900/50',
+  'text-gray-400': 'bg-gray-100/50 dark:bg-gray-800/50',
+  'text-gray-500': 'bg-gray-100/50 dark:bg-gray-800/50',
+  'text-blue-500': 'bg-blue-100/50 dark:bg-blue-900/50',
+  'text-blue-600': 'bg-blue-100/50 dark:bg-blue-900/50',
+  'text-purple-500': 'bg-purple-100/50 dark:bg-purple-900/50',
+  'text-sky-300': 'bg-sky-100/50 dark:bg-sky-900/50',
+  'text-sky-400': 'bg-sky-100/50 dark:bg-sky-900/50',
+  'text-slate-400': 'bg-slate-100/50 dark:bg-slate-900/50',
+  'text-teal-500': 'bg-teal-100/50 dark:bg-teal-900/50',
+  'text-teal-600': 'bg-teal-100/50 dark:bg-teal-900/50',
+  'text-amber-400': 'bg-amber-100/50 dark:bg-amber-900/50',
+  'text-amber-500': 'bg-amber-100/50 dark:bg-amber-900/50',
+  'text-pink-500': 'bg-pink-100/50 dark:bg-pink-900/50',
+  'text-emerald-500': 'bg-emerald-100/50 dark:bg-emerald-900/50',
+  'text-emerald-700': 'bg-emerald-100/50 dark:bg-emerald-900/50',
+  'text-lime-500': 'bg-lime-100/50 dark:bg-lime-900/50',
+  'text-orange-400': 'bg-orange-100/50 dark:bg-orange-900/50',
+  'text-orange-500': 'bg-orange-100/50 dark:bg-orange-900/50',
+  'text-orange-600': 'bg-orange-100/50 dark:bg-orange-900/50',
+  'text-violet-500': 'bg-violet-100/50 dark:bg-violet-900/50',
+  'text-rose-500': 'bg-rose-100/50 dark:bg-rose-900/50',
+  'text-fuchsia-500': 'bg-fuchsia-100/50 dark:bg-fuchsia-900/50',
+  'text-cyan-500': 'bg-cyan-100/50 dark:bg-cyan-900/50'
+}
+
+const statCardConfigs: {
   label: string
   icon: string
   color: string
   value: (s: HAStatus) => string | null
-}
-
-const statCardConfigs: StatCardConfig[] = [
+}[] = [
   {
     label: 'Sunrise',
     icon: 'i-ph-sun-horizon-duotone',
@@ -146,12 +175,6 @@ const statCardConfigs: StatCardConfig[] = [
     value: (s) => s.totalMediaPlayers?.toString() ?? null
   },
   {
-    label: 'Now Playing',
-    icon: 'i-ph-music-notes-duotone',
-    color: 'text-pink-500',
-    value: (s) => s.activeMediaPlayers?.toString() ?? null
-  },
-  {
     label: 'Photos',
     icon: 'i-ph-image-duotone',
     color: 'text-rose-500',
@@ -186,14 +209,16 @@ const statCardConfigs: StatCardConfig[] = [
 const statsCards = computed<StatsCard[]>(() => {
   if (!ha.value) return []
 
-  const cards: (StatsCard | null)[] = []
+  const cards: StatsCard[] = []
 
   if (ha.value.weather) {
+    const weather = weatherIcons[ha.value.weather.condition]
+    const color = weather?.color ?? 'text-gray-500'
     cards.push({
       label: 'Weather',
       value: `${Math.round(ha.value.weather.temperature)}°C`,
-      icon: weatherIcons[ha.value.weather.condition]?.icon ?? 'i-ph-question-duotone',
-      color: weatherIcons[ha.value.weather.condition]?.color ?? 'text-gray-500'
+      icon: weather?.icon ?? 'i-ph-question-duotone',
+      color
     })
   }
 
@@ -209,68 +234,41 @@ const statsCards = computed<StatsCard[]>(() => {
     }
   }
 
-  return cards.filter((c): c is StatsCard => c !== null)
+  return cards
 })
-
-const ringColorMap: Record<string, string> = {
-  'text-yellow-500': 'hover:ring-yellow-500/50',
-  'text-yellow-600': 'hover:ring-yellow-600/50',
-  'text-indigo-400': 'hover:ring-indigo-400/50',
-  'text-indigo-300': 'hover:ring-indigo-300/50',
-  'text-indigo-500': 'hover:ring-indigo-500/50',
-  'text-gray-400': 'hover:ring-gray-400/50',
-  'text-gray-500': 'hover:ring-gray-500/50',
-  'text-blue-500': 'hover:ring-blue-500/50',
-  'text-blue-600': 'hover:ring-blue-600/50',
-  'text-purple-500': 'hover:ring-purple-500/50',
-  'text-sky-300': 'hover:ring-sky-300/50',
-  'text-sky-400': 'hover:ring-sky-400/50',
-  'text-slate-400': 'hover:ring-slate-400/50',
-  'text-teal-500': 'hover:ring-teal-500/50',
-  'text-teal-600': 'hover:ring-teal-600/50',
-  'text-amber-400': 'hover:ring-amber-400/50',
-  'text-amber-500': 'hover:ring-amber-500/50',
-  'text-pink-500': 'hover:ring-pink-500/50',
-  'text-emerald-500': 'hover:ring-emerald-500/50',
-  'text-emerald-700': 'hover:ring-emerald-700/50',
-  'text-lime-500': 'hover:ring-lime-500/50',
-  'text-orange-400': 'hover:ring-orange-400/50',
-  'text-orange-500': 'hover:ring-orange-500/50',
-  'text-orange-600': 'hover:ring-orange-600/50',
-  'text-violet-500': 'hover:ring-violet-500/50',
-  'text-rose-500': 'hover:ring-rose-500/50',
-  'text-fuchsia-500': 'hover:ring-fuchsia-500/50',
-  'text-cyan-500': 'hover:ring-cyan-500/50'
-}
 </script>
 
 <template>
   <ClientOnly>
     <div
       v-if="statsCards.length"
-      class="grid gap-3 mt-4 mb-2 transition-opacity"
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mt-4 mb-2 transition-opacity"
       :class="{ 'opacity-50 pointer-events-none': pending }"
-      style="grid-template-columns: repeat(auto-fill, minmax(120px, 1fr))"
     >
       <UCard
         v-for="card in statsCards"
         :key="card.label"
-        :class="['transition-all duration-200 hover:ring-2', ringColorMap[card.color]]"
-        :ui="{
-          root: 'ring-2 ring-gray-200 dark:ring-gray-800 shadow-sm',
-          body: 'p-2'
-        }"
+        :class="card.color"
+        class="transition-all duration-200 hover:ring-1 hover:ring-current/50"
+        :ui="{ body: 'p-4' }"
       >
-        <div class="flex flex-col items-center text-center gap-1">
-          <UIcon :name="card.icon" :class="['size-8', card.color]" />
-          <span
-            class="text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold"
+        <div class="flex items-center gap-4">
+          <div
+            class="flex size-11 shrink-0 items-center justify-center rounded-lg"
+            :class="iconBackground[card.color]"
           >
-            {{ card.label }}
-          </span>
-          <span class="text-sm font-semibold truncate w-full">
-            {{ card.value }}
-          </span>
+            <UIcon :name="card.icon" class="size-6" />
+          </div>
+          <div class="min-w-0 text-neutral-900 dark:text-white">
+            <p
+              class="text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400 font-bold truncate"
+            >
+              {{ card.label }}
+            </p>
+            <p class="text-lg font-semibold truncate">
+              {{ card.value }}
+            </p>
+          </div>
         </div>
       </UCard>
     </div>
@@ -296,15 +294,14 @@ const ringColorMap: Record<string, string> = {
     />
 
     <template #fallback>
-      <div
-        class="grid gap-3 mt-4"
-        style="grid-template-columns: repeat(auto-fill, minmax(120px, 1fr))"
-      >
-        <UCard v-for="i in 6" :key="i" :ui="{ body: 'p-3' }">
-          <div class="flex flex-col items-center gap-2 animate-pulse">
-            <div class="size-6 bg-gray-200 dark:bg-gray-800 rounded-full" />
-            <div class="h-2 w-10 bg-gray-200 dark:bg-gray-800 rounded" />
-            <div class="h-3 w-16 bg-gray-200 dark:bg-gray-800 rounded" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
+        <UCard v-for="i in 8" :key="i" :ui="{ root: 'rounded-xl', body: 'p-4' }">
+          <div class="flex items-center gap-4 animate-pulse">
+            <div class="size-11 shrink-0 bg-gray-200 dark:bg-gray-800 rounded-full" />
+            <div class="min-w-0 flex-1 space-y-2">
+              <div class="h-2 w-16 bg-gray-200 dark:bg-gray-800 rounded" />
+              <div class="h-4 w-20 bg-gray-200 dark:bg-gray-800 rounded" />
+            </div>
           </div>
         </UCard>
       </div>

@@ -1,5 +1,10 @@
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt(
-  // Your custom configs here
+  // Biome (bun fmt) self-closes void elements; align ESLint with it.
+  {
+    rules: {
+      'vue/html-self-closing': 'off'
+    }
+  }
 )

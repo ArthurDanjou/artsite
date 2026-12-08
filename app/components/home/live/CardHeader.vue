@@ -7,6 +7,7 @@ withDefaults(
     iconBg?: string
   }>(),
   {
+    icon: '',
     iconBg: 'bg-primary-50 dark:bg-primary-900/30 text-primary-500',
     titleSize: 'lg'
   }

@@ -37,7 +37,7 @@ const hasArtwork = computed(() => !!nowPlaying.value?.artwork)
 
     <UCard
       v-else-if="data"
-      class="h-full flex flex-col transition-all duration-200 hover:ring-2"
+      class="h-full flex flex-col transition-all duration-200 hover:ring-1"
       :class="hoverRingClass"
     >
       <HomeLiveCardHeader
