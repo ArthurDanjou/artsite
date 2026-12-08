@@ -47,10 +47,36 @@ const formatUptime = (seconds?: number | null) => {
   return `${minutes}m`
 }
 
-// The palette is already in color: text-<palette>-<shade> -> bg-<palette>-100/50.
-const iconBackground = (color: string) => {
-  const palette = color.split('-')[1]
-  return `bg-${palette}-100/50 dark:bg-${palette}-900/50`
+// Tailwind scans source text, so background classes must be written out in full.
+const iconBackground: Record<string, string> = {
+  'text-yellow-500': 'bg-yellow-100/50 dark:bg-yellow-900/50',
+  'text-yellow-600': 'bg-yellow-100/50 dark:bg-yellow-900/50',
+  'text-indigo-400': 'bg-indigo-100/50 dark:bg-indigo-900/50',
+  'text-indigo-300': 'bg-indigo-100/50 dark:bg-indigo-900/50',
+  'text-indigo-500': 'bg-indigo-100/50 dark:bg-indigo-900/50',
+  'text-gray-400': 'bg-gray-100/50 dark:bg-gray-800/50',
+  'text-gray-500': 'bg-gray-100/50 dark:bg-gray-800/50',
+  'text-blue-500': 'bg-blue-100/50 dark:bg-blue-900/50',
+  'text-blue-600': 'bg-blue-100/50 dark:bg-blue-900/50',
+  'text-purple-500': 'bg-purple-100/50 dark:bg-purple-900/50',
+  'text-sky-300': 'bg-sky-100/50 dark:bg-sky-900/50',
+  'text-sky-400': 'bg-sky-100/50 dark:bg-sky-900/50',
+  'text-slate-400': 'bg-slate-100/50 dark:bg-slate-900/50',
+  'text-teal-500': 'bg-teal-100/50 dark:bg-teal-900/50',
+  'text-teal-600': 'bg-teal-100/50 dark:bg-teal-900/50',
+  'text-amber-400': 'bg-amber-100/50 dark:bg-amber-900/50',
+  'text-amber-500': 'bg-amber-100/50 dark:bg-amber-900/50',
+  'text-pink-500': 'bg-pink-100/50 dark:bg-pink-900/50',
+  'text-emerald-500': 'bg-emerald-100/50 dark:bg-emerald-900/50',
+  'text-emerald-700': 'bg-emerald-100/50 dark:bg-emerald-900/50',
+  'text-lime-500': 'bg-lime-100/50 dark:bg-lime-900/50',
+  'text-orange-400': 'bg-orange-100/50 dark:bg-orange-900/50',
+  'text-orange-500': 'bg-orange-100/50 dark:bg-orange-900/50',
+  'text-orange-600': 'bg-orange-100/50 dark:bg-orange-900/50',
+  'text-violet-500': 'bg-violet-100/50 dark:bg-violet-900/50',
+  'text-rose-500': 'bg-rose-100/50 dark:bg-rose-900/50',
+  'text-fuchsia-500': 'bg-fuchsia-100/50 dark:bg-fuchsia-900/50',
+  'text-cyan-500': 'bg-cyan-100/50 dark:bg-cyan-900/50'
 }
 
 const statCardConfigs: {
@@ -230,7 +256,7 @@ const statsCards = computed<StatsCard[]>(() => {
         <div class="flex items-center gap-4">
           <div
             class="flex size-11 shrink-0 items-center justify-center rounded-lg"
-            :class="iconBackground(card.color)"
+            :class="iconBackground[card.color]"
           >
             <UIcon :name="card.icon" class="size-6" />
           </div>
