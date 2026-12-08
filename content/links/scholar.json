@@ -1,0 +1,14 @@
+{
+  "slug": "scholar",
+  "url": "https://scholar.google.com/citations?hl=fr&user=9-eHSdEAAAAJ",
+  "title": "Google Scholar",
+  "category": "Social",
+  "tags": ["social", "research", "publications"],
+  "featured": false,
+  "listed": false,
+  "position": 46,
+  "archived": false,
+  "label": "Researcher ID",
+  "description": "Academic profile with publications, citations and research interests.",
+  "icon": "i-simple-icons-google"
+}
