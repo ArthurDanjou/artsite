@@ -47,7 +47,6 @@ const formatUptime = (seconds?: number | null) => {
   return `${minutes}m`
 }
 
-// Tailwind scans source text, so background classes must be written out in full.
 const iconBackground: Record<string, string> = {
   'text-yellow-500': 'bg-yellow-100/50 dark:bg-yellow-900/50',
   'text-yellow-600': 'bg-yellow-100/50 dark:bg-yellow-900/50',
