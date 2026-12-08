@@ -1,0 +1,14 @@
+{
+  "slug": "signsgd-paper",
+  "url": "https://arxiv.org/abs/2612.02170",
+  "title": "signSGD preprint",
+  "category": "Research",
+  "tags": ["research", "paper", "signsgd"],
+  "featured": false,
+  "listed": true,
+  "position": 22,
+  "archived": false,
+  "label": "Preprint",
+  "description": "Robust binary-compressed communication and the optimality of signSGD.",
+  "icon": "i-ph-file-text-duotone"
+}
