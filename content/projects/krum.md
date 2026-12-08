@@ -21,6 +21,9 @@ summary:
     - label: Documentation
       url: https://calicarpa.github.io/krum/
       icon: i-ph-arrow-square-out-duotone
+    - label: Preprint
+      url: https://arxiv.org/abs/2612.08270
+      icon: i-ph-file-text-duotone
     - label: M2 report
       url: https://m2-internship-report.arthurdanjou.fr/
       icon: i-ph-file-text-duotone
@@ -37,9 +40,9 @@ type: Research Project
 
 I owned the **aggregators**, the zero-copy `Model` wrapper, the **CNN/MLP architectures** and the full **centralised** side of the library. I wrote most of the documentation, the component tests, the CI/CD workflows, and the library comparison with its counts (Table 6.1 of the report). Preliminary from-scratch reproductions (SignGuard, Multi-Krum, MoNNA, ALIE, Fall of Empires) live in the companion [reproduction repo](/projects/byzantine-robust-aggregation-reproduction) and directly shaped Krum's design. Total: 650+ commits, 29 pull requests (26 merged) at 5 Oct 2026.
 
-## Paper in Preparation
+## Preprint
 
-The library is the subject of a **JMLR MLOSS** publication in preparation: _Krum, the Library: Automated Byzantine Machine Learning Experiments on Python with Orchestration_ (2026), with co-authors Sébastien Rouault, Arthur Danjou, Mohamad-Ammar Said, Peva Blanchard, and El Mahdi El Mhamdi. I handled most of the writing, corrected with El Mahdi El Mhamdi.
+The library is the subject of a **JMLR MLOSS** submission released as an arXiv preprint: _[Krum, the Library: Automated Byzantine Machine Learning Experiments in Python with Orchestration](https://arxiv.org/abs/2612.08270)_ (arXiv:2612.08270, December 2026), with co-authors Sébastien Rouault, Arthur Danjou, Mohamad-Ammar Said, Peva Blanchard, and El Mahdi El Mhamdi. I handled most of the writing, corrected with El Mahdi El Mhamdi.
 
 ## Overview
 
@@ -313,10 +316,10 @@ No pre-aggregators yet (bucketing, clipping, robust client weighting — none of
 
 ## Status
 
-The project is **completed**, with v0.9.0 released on PyPI at the end of my M2 research internship. The accompanying JMLR MLOSS paper remains in preparation.
+The project is **completed**, with v0.9.0 released on PyPI at the end of my M2 research internship. The accompanying JMLR MLOSS paper is available as an arXiv preprint ([arXiv:2612.08270](https://arxiv.org/abs/2612.08270)).
 
 The library provided the experimental foundation of my M2 internship. My first thesis project studies the **Byzantine fault tolerance of signSGD**, within a broader investigation of adversarial robustness, data ownership verification, and efficient learning. Details live on the [research page](/research).
 
 ## Repository
 
-[github.com/calicarpa/krum](https://github.com/calicarpa/krum) — docs at [calicarpa.github.io/krum](https://calicarpa.github.io/krum/) — [M2 report](https://m2-internship-report.arthurdanjou.fr/)
+[github.com/calicarpa/krum](https://github.com/calicarpa/krum) — docs at [calicarpa.github.io/krum](https://calicarpa.github.io/krum/) — preprint [arXiv:2612.08270](https://arxiv.org/abs/2612.08270) — [M2 report](https://m2-internship-report.arthurdanjou.fr/)

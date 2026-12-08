@@ -13,12 +13,17 @@
       "id": "krum-jmlr-mloss",
       "title": "Krum, the Library: Automated Byzantine Machine Learning Experiments on Python with Orchestration",
       "year": 2026,
-      "status": "In preparation, JMLR MLOSS",
+      "status": "Preprint, arXiv (under submission at JMLR MLOSS)",
       "authors": "Sébastien Rouault, Arthur Danjou, Mohamad-Ammar Said, Peva Blanchard and El Mahdi El Mhamdi",
       "description": "An open-source Python/PyTorch framework with 11 aggregation rules, 5 attacks, 4 data partitioners, 6 model architectures and 3 protocol-faithful simulations (NIPS 2017, ICML 2018, ICML 2023 MoNNA), plus a programmatic orchestrator with typed metrics and replay-after-change. Released v0.9.0 on PyPI under MIT.",
       "icon": "i-ph-book-duotone",
-      "tags": ["In preparation", "Open Source", "Byzantine Robustness", "Distributed Learning"],
+      "tags": ["Preprint", "Open Source", "Byzantine Robustness", "Distributed Learning"],
       "links": [
+        {
+          "label": "Read the preprint",
+          "url": "https://arxiv.org/abs/2612.08270",
+          "icon": "i-ph-file-text-duotone"
+        },
         {
           "label": "View on GitHub",
           "url": "https://github.com/calicarpa/krum",
