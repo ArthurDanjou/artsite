@@ -34,6 +34,14 @@
       "priority": 1
     },
     {
+      "id": "google-scholar",
+      "name": "Google Scholar",
+      "category": "social",
+      "icon": "i-simple-icons-google",
+      "value": "https://links.arthurdanjou.fr/google-scholar",
+      "priority": 1
+    },
+    {
       "id": "twitter",
       "name": "Twitter / X",
       "category": "social",
