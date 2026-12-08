@@ -108,7 +108,7 @@ const statColumns = computed(() =>
 
     <UCard
       v-else-if="stats"
-      class="relative overflow-hidden transition-all duration-300 hover:ring-2 hover:ring-neutral-300/50 dark:hover:ring-neutral-700/50 group"
+      class="relative overflow-hidden transition-all duration-300 hover:ring-1 hover:ring-neutral-300/50 dark:hover:ring-neutral-700/50 group"
       :ui="{
         body: 'sm:p-6',
         header: 'sm:px-6 sm:py-4',

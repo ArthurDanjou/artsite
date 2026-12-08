@@ -62,7 +62,6 @@ export default defineCachedEventHandler(
 
     let domains: Record<string, number> | null = null
     let totalMediaPlayers: number | null = null
-    let activeMediaPlayers: number | null = null
     let dockhandContainers: number | null = null
     let nodeUptimeSeconds: number | null = null
     let backupsRecent: number | null = null
@@ -71,7 +70,6 @@ export default defineCachedEventHandler(
       const states = await $fetch<HaState[]>(`${base}/api/states`, { headers, timeout: 5000 })
       domains = {}
       totalMediaPlayers = 0
-      activeMediaPlayers = 0
       dockhandContainers = 0
       backupsRecent = 0
       validCertificates = 0
@@ -87,7 +85,6 @@ export default defineCachedEventHandler(
         domains[domain] = (domains[domain] || 0) + 1
         if (domain === 'media_player') {
           totalMediaPlayers++
-          if (s.state === 'playing') activeMediaPlayers++
         }
         if (dockhandContainerIds.has(s.entity_id)) {
           dockhandContainers += Number.parseInt(s.state, 10) || 0
@@ -198,8 +195,7 @@ export default defineCachedEventHandler(
       backupsRecent,
       sunrise,
       sunset,
-      totalMediaPlayers,
-      activeMediaPlayers
+      totalMediaPlayers
     }
   },
   {

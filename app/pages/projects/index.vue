@@ -95,7 +95,7 @@ const grouped_projects = computed(() => {
         Engineering & Research Labs
       </h1>
       <p class="max-w-3xl leading-relaxed text-neutral-600 dark:text-neutral-400">
-        From theoretical models to production systems. <br />Explore my experimental labs,
+        From theoretical models to production systems. <br >Explore my experimental labs,
         open-source contributions, and engineering work.
       </p>
       <UButton
