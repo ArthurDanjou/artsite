@@ -42,7 +42,7 @@ I owned the **aggregators**, the zero-copy `Model` wrapper, the **CNN/MLP archit
 
 ## Preprint
 
-The library is the subject of a **JMLR MLOSS** submission released as an arXiv preprint: _[Krum, the Library: Automated Byzantine Machine Learning Experiments in Python with Orchestration](https://arxiv.org/abs/2612.08270)_ (arXiv:2612.08270, December 2026), with co-authors Sébastien Rouault, Arthur Danjou, Mohamad-Ammar Said, Peva Blanchard, and El Mahdi El Mhamdi. I handled most of the writing, corrected with El Mahdi El Mhamdi.
+The library is the subject of a preprint released on arXiv: _[Krum, the Library: Automated Byzantine Machine Learning Experiments in Python with Orchestration](https://arxiv.org/abs/2612.08270)_ (arXiv:2612.08270, December 2026), with co-authors Sébastien Rouault, Arthur Danjou, Mohamad-Ammar Said, Peva Blanchard, and El Mahdi El Mhamdi. I handled most of the writing, corrected with El Mahdi El Mhamdi.
 
 ## Overview
 
@@ -316,7 +316,7 @@ No pre-aggregators yet (bucketing, clipping, robust client weighting — none of
 
 ## Status
 
-The project is **completed**, with v0.9.0 released on PyPI at the end of my M2 research internship. The accompanying JMLR MLOSS paper is available as an arXiv preprint ([arXiv:2612.08270](https://arxiv.org/abs/2612.08270)).
+The project is **completed**, with v0.9.0 released on PyPI at the end of my M2 research internship. The accompanying paper is available as an arXiv preprint ([arXiv:2612.08270](https://arxiv.org/abs/2612.08270)).
 
 The library provided the experimental foundation of my M2 internship. My first thesis project studies the **Byzantine fault tolerance of signSGD**, within a broader investigation of adversarial robustness, data ownership verification, and efficient learning. Details live on the [research page](/research).
 
