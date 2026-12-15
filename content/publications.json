@@ -1,12 +1,12 @@
 {
   "body": [
     {
-      "id": "signsgd-kappa-star-sirocco",
+      "id": "signsgd-kappa-star",
       "title": "Robust Binary-Compressed Communication in Distributed Learning and the Optimality of SignSGD",
       "year": 2026,
-      "status": "Preprint, arXiv (under submission at SIROCCO 2027)",
+      "status": "Preprint, arXiv",
       "authors": "Hallison Paz, Arthur Danjou and El Mahdi El Mhamdi",
-      "description": "Exact worst-case robustness coefficient of majority vote over sign messages, with closed forms for odd and even numbers of workers, minimax optimality among binary aggregation rules, and a convergence guarantee for signSGD under colluding Byzantine workers. Released as an arXiv preprint on 1 December 2026, submitted to SIROCCO 2027 on 9 November 2026.",
+      "description": "Exact worst-case robustness coefficient of majority vote over sign messages, with closed forms for odd and even numbers of workers, minimax optimality among binary aggregation rules, and a convergence guarantee for signSGD under colluding Byzantine workers. Released as an arXiv preprint on 1 December 2026.",
       "icon": "i-ph-function-duotone",
       "tags": ["Preprint", "Byzantine Robustness", "Distributed Learning", "Compression"],
       "links": [
@@ -18,10 +18,10 @@
       ]
     },
     {
-      "id": "krum-jmlr-mloss",
+      "id": "krum-paper",
       "title": "Krum, the Library: Automated Byzantine Machine Learning Experiments in Python with Orchestration",
       "year": 2026,
-      "status": "Preprint, arXiv (under submission at JMLR MLOSS)",
+      "status": "Preprint, arXiv",
       "authors": "Sébastien Rouault, Arthur Danjou, Mohamad-Ammar Said, Peva Blanchard and El Mahdi El Mhamdi",
       "description": "An open-source Python/PyTorch framework with 11 aggregation rules, 5 attacks, 4 data partitioners, 6 model architectures and 3 protocol-faithful simulations (NIPS 2017, ICML 2018, ICML 2023 MoNNA), plus a programmatic orchestrator with typed metrics and replay-after-change. Released v0.9.0 on PyPI under MIT.",
       "icon": "i-ph-book-duotone",
