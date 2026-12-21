@@ -1,0 +1,14 @@
+{
+  "slug": "openreview",
+  "url": "https://openreview.net/profile?id=~Arthur_Danjou1",
+  "title": "OpenReview",
+  "category": "Social",
+  "tags": ["social", "research", "peer-review"],
+  "featured": false,
+  "listed": true,
+  "position": 42,
+  "archived": false,
+  "label": "Peer Review",
+  "description": "Open peer-review profile with my publications, reviews, and academic record.",
+  "icon": "i-ph-seal-check-duotone"
+}
